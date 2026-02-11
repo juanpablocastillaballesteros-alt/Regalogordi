@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regalito pa mi gordi - Móvil</title>
+    <link rel="icon" href="icono.png" type="image/png">
+
+    <style>
+        /* BODY CON FONDO */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-image: url("IMG-20260112-WA0098.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: center;
+            color: white;
+            padding-top: 5vh;
+        }
+
+        /* CONTENEDOR CENTRAL */
+        .contenedor {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 90%;
+        }
+
+        /* FOTOS EN VERTICAL */
+        .foto {
+            width: 40vw;
+            max-width: 200px;
+            border-radius: 15px;
+            margin: 2vh 0;
+        }
+
+        /* CONTADOR */
+        #contador {
+            font-size: 12vw;
+            text-shadow: 0 0 15px black;
+            margin: 2vh 0;
+        }
+
+        /* FRASE */
+        #frase {
+            font-size: 4vw;
+            text-shadow: 0 0 10px black;
+            margin: 2vh 0;
+        }
+
+        /* REGALO */
+        #regalo {
+            width: 25vw;
+            max-width: 150px;
+            border-radius: 10px;
+            margin: 3vh 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+
+    <!-- Fotos arriba -->
+    <img src="IMG-20260112-WA0096.jpg" class="foto">
+    <img src="IMG-20251227-WA0029.jpg" class="foto">
+
+    <!-- Contador en el centro -->
+    <div id="contador"></div>
+
+    <!-- Frase debajo del contador -->
+    <div id="frase">¡¡No estaremos juntos en San Valentín pero si en Córdoba, tocará esperar..... Te Amoo!</div>
+
+    <!-- Imagen de regalo debajo de la frase -->
+    <img src="1f381.png" id="regalo">
+
+    <!-- Fotos abajo -->
+    <img src="IMG-20251230-WA0104.jpg" class="foto">
+    <img src="IMG-20251230-WA0130.jpg" class="foto">
+
+</div>
+
+<script>
+    // Fecha objetivo: viernes 20 febrero 2026 17:00
+    let fechaFinal = new Date(2026, 1, 20, 17, 0, 0);
+
+    let cuenta = setInterval(function() {
+        let ahora = new Date().getTime();
+        let distancia = fechaFinal - ahora;
+
+        if (distancia <= 0) {
+            clearInterval(cuenta);
+            document.getElementById("contador").innerHTML = "¡Ha llegado el momento!";
+            return;
+        }
+
+        let dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+        let horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        let minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+        let segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+        document.getElementById("contador").innerHTML =
+            dias + "d " + horas + "h " + minutos + "m " + segundos + "s ";
+    }, 1000);
+</script>
+
+</body>
+</html>
